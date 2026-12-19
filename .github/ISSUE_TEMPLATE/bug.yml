@@ -1,0 +1,110 @@
+name: 🐛 Report a bug
+description: Report an issue in Dragon Realms and help us reproduce it.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping improve Dragon Realms! Please report one bug per issue. GitHub assigns its number automatically."
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: What went wrong? Be specific.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - PC / Mac
+        - Mobile / Tablet
+        - Console
+        - Roblox Studio
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical — cannot play or progress / data loss
+        - Major — feature broken or significant gameplay issue
+        - Minor — visual or small usability issue
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected feature
+      options:
+        - Tutorial / Field Guide
+        - Loading / Intro
+        - Dragons / Hatching / Growth
+        - Riding / Flight / Stamina
+        - Economy / Progression
+        - Fishing
+        - Farming
+        - Island travel / Map
+        - UI / Controls
+        - Music / Sound
+        - Saving / Data
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: island
+    attributes:
+      label: Location
+      options:
+        - Elderglen (Nature)
+        - Frostveil (Ice)
+        - Emberfall (Fire)
+        - All islands / Not applicable
+        - Unknown
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Join the game; 2. Repeat the action; 3. Observe the issue"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should happen instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Once so far
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or videos
+      description: Drag and drop screenshots or video recordings here, or paste a link. Do not include personal information.
+      placeholder: Attach evidence, or explain if none is available.
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Game version / date tested (optional)
+      placeholder: Published or Studio, date, device model if relevant
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional details (optional)
+      description: Error messages, player level, dragon, network conditions, or anything else useful.
+
