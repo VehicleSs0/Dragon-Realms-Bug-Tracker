@@ -1,0 +1,54 @@
+name: Bug triage
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  issues: write
+  contents: read
+concurrency:
+  group: bug-triage-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  severity:
+    if: contains(github.event.issue.labels.*.name, 'bug')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Apply severity from report
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          repo = os.environ['GITHUB_REPOSITORY']
+          number = str(int(os.environ['ISSUE_NUMBER']))
+          issue = json.loads(subprocess.check_output([
+              'gh', 'issue', 'view', number, '--repo', repo,
+              '--json', 'body,labels'
+          ], text=True))
+          labels = {entry['name'] for entry in issue['labels']}
+          if 'bug' not in labels:
+              raise SystemExit(0)
+          match = re.search(r'^### Severity\s*\n+([^\n]+)', issue['body'] or '', re.M)
+          severity_map = {
+              'Critical — cannot play or progress / data loss': 'severity: critical',
+              'Major — feature broken or significant gameplay issue': 'severity: major',
+              'Minor — visual or small usability issue': 'severity: minor',
+          }
+          target = severity_map.get(match.group(1).strip()) if match else None
+          if not target:
+              print('No recognized severity in the report.')
+              raise SystemExit(0)
+          command = ['gh', 'issue', 'edit', number, '--repo', repo]
+          changes = []
+          if target not in labels:
+              changes += ['--add-label', target]
+          outdated = sorted((labels & set(severity_map.values())) - {target})
+          if outdated:
+              changes += ['--remove-label', ','.join(outdated)]
+          if changes:
+              subprocess.run(command + changes, check=True)
+          print(f'Severity: {target}')
+          PY
